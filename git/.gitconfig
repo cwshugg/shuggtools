@@ -24,7 +24,7 @@
     rebase = false
 
 [color "diff"]
-    meta = 189
+    meta = 214
     frag = 229
     old = 160
     new = 34
