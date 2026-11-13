@@ -217,7 +217,7 @@ function __shuggtool_read_input()
 }
 
 # Helper function used to prompt the user for a yes-no answer.
-# Returns 1 for yes and 0 for no.
+# Returns 1 for yes and 0 for no or EOF. Blank input prompts again.
 function __shuggtool_prompt_yesno()
 {
     msg="$1"
@@ -226,7 +226,9 @@ function __shuggtool_prompt_yesno()
     # iterate until a proper answer is given
     while true; do
         echo -en "${msg} ${C_LTGRAY}(${C_GREEN}y${C_LTGRAY}/${C_RED}n${C_LTGRAY})${C_NONE}"
-        read -p " " answer
+        if ! read -r -p " " answer; then
+            return 0
+        fi
 
         # if the response is blank, just re-loop
         if [ -z "${answer}" ]; then
