@@ -546,31 +546,6 @@ function __shuggtool_toolsetup_git()
 }
 
 
-# ================================= Wezterm ================================== #
-# Installs my wezterm configurations.
-function __shuggtool_toolsetup_wezterm()
-{
-    wez_config_src=${sthome}/wezterm/wezterm.lua
-    wez_config_dst=~/.wezterm.lua
-
-    # if wezterm isn't installed, skip this
-    wez_bin="$(which wezterm 2> /dev/null)"
-    if [ -z "${wez_bin}" ]; then
-        __shuggtool_toolsetup_print_note "Wezterm doesn't appear to be installed. Skipping configuration."
-        return
-    fi
-
-    # copy config file into the correct spot
-    if [ ! -f "${wez_config_src}" ]; then
-        __shuggtool_toolsetup_print_bad "Failed to find source ${C_LTBLUE}$(basename ${wez_config_src})${C_NONE}."
-        return 1
-    else
-        cp "${wez_config_src}" "${wez_config_dst}" || return
-        __shuggtool_toolsetup_print_good "Installed config to ${C_LTBLUE}${wez_config_dst}${C_NONE}."
-    fi
-}
-
-
 # ============================== GitHub Copilot ============================== #
 # Helper function that specifically sets up dependencies for the GitHub Copilot
 # CLI.
@@ -717,10 +692,6 @@ function __shuggtool_toolsetup()
 
     __shuggtool_toolsetup_print_prefix="cat"
     __shuggtool_toolsetup_step "Install bat (colored cat)?" __shuggtool_toolsetup_cat
-    echo ""
-
-    __shuggtool_toolsetup_print_prefix="wezterm"
-    __shuggtool_toolsetup_step "Install the WezTerm configuration?" __shuggtool_toolsetup_wezterm
     echo ""
 
     __shuggtool_toolsetup_print_prefix="ghcp-cli"
