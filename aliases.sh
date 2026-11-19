@@ -12,8 +12,11 @@ export EDITOR="${vim}"
 # alias for vim
 alias v="${vim}"
 
+# alias for cat
+alias c="cat"
+
 # alias for clearing the terminal
-alias c="clear"
+alias cl="clear"
 
 # are we on WSL?
 is_wsl=0
