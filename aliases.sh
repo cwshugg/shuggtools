@@ -104,8 +104,8 @@ fi
 # instructions, etc.
 #
 # https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/add-custom-instructions
-copilot_root="${HOME}/.copilot"
-export COPILOT_CUSTOM_INSTRUCTIONS_DIRS="${copilot_root}/"
+#copilot_root="${HOME}/.copilot"
+#export COPILOT_CUSTOM_INSTRUCTIONS_DIRS="${copilot_root}/"
 
 # If we have an aliases file in the copilot directory, source it:
 if [ -f "${copilot_root}/aliases.sh" ]; then

@@ -1,3 +1,8 @@
+#!/bin/bash
+# ---------- ST.BOILERPLATE: BEGIN [Fri Nov 13 12:55:19 EST 2026] ---------- #
+sthome=/home/connorshugg/toolbox/shuggtools
+source ${sthome}/globals.sh
+# ----------- ST.BOILERPLATE: END [Fri Nov 13 12:55:19 EST 2026] ----------- #
 # Offenders
 # A function used to display the top N "offenders" for disk storage. It's
 # essentially a way to print the largest N files within a specific directory.

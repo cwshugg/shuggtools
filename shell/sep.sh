@@ -1,3 +1,8 @@
+#!/bin/bash
+# ---------- ST.BOILERPLATE: BEGIN [Fri Nov 13 12:55:19 EST 2026] ---------- #
+sthome=/home/connorshugg/toolbox/shuggtools
+source ${sthome}/globals.sh
+# ----------- ST.BOILERPLATE: END [Fri Nov 13 12:55:19 EST 2026] ----------- #
 # Helper function that simply prints a line across the width of the terminal.
 # Used to visually separate things when dealing with a lot of text. Text can be
 # printed in the middle of the line with the '-t' argument, and the character

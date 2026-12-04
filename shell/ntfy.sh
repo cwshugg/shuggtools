@@ -1,3 +1,8 @@
+#!/bin/bash
+# ---------- ST.BOILERPLATE: BEGIN [Fri Nov 13 12:55:19 EST 2026] ---------- #
+sthome=/home/connorshugg/toolbox/shuggtools
+source ${sthome}/globals.sh
+# ----------- ST.BOILERPLATE: END [Fri Nov 13 12:55:19 EST 2026] ----------- #
 # Ntfy
 # Utility script for easily interacting with ntfy.sh (https://ntfy.sh), a slick
 # push notification utility.
