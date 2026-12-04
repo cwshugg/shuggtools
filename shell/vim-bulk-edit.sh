@@ -1,8 +1,3 @@
-#!/bin/bash
-# ---------- ST.BOILERPLATE: BEGIN [Fri Nov 13 12:55:19 EST 2026] ---------- #
-sthome=/home/connorshugg/toolbox/shuggtools
-source ${sthome}/globals.sh
-# ----------- ST.BOILERPLATE: END [Fri Nov 13 12:55:19 EST 2026] ----------- #
 # Vim Bulk Edit
 # A script that builds a Vim command and launches it such that a long list of
 # files are opened and split between several tabs and windows.

@@ -1,8 +1,3 @@
-#!/bin/bash
-# ---------- ST.BOILERPLATE: BEGIN [Fri Nov 13 12:55:21 EST 2026] ---------- #
-sthome=/home/connorshugg/toolbox/shuggtools
-source ${sthome}/globals.sh
-# ----------- ST.BOILERPLATE: END [Fri Nov 13 12:55:21 EST 2026] ----------- #
 # A shell script that sets up my preferred bash prompt.
 #
 #   Connor Shugg

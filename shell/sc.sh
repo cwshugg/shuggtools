@@ -1,8 +1,3 @@
-#!/bin/bash
-# ---------- ST.BOILERPLATE: BEGIN [Fri Nov 13 12:55:19 EST 2026] ---------- #
-sthome=/home/connorshugg/toolbox/shuggtools
-source ${sthome}/globals.sh
-# ----------- ST.BOILERPLATE: END [Fri Nov 13 12:55:19 EST 2026] ----------- #
 # Screen Cover (sc)
 # A function used to display some sort of screen-saver or cover over what I
 # currently have in my terminal. Good for privacy!
