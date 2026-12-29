@@ -92,34 +92,6 @@ function! SearchForGitMergeConflict()
     call GoToNextSearchMatch()
 endfunction
 
-" Helper function that enables or disables ALE globally depending on the
-" current setting.
-function! ToggleALEGlobally()
-    if get(g:, 'ale_enabled', 0) == 1
-        ALEDisable
-        let g:ale_enabled = 0
-        echo "ALE disabled globally."
-    else
-        ALEEnable
-        let g:ale_enabled = 1
-        echo "ALE enabled globally."
-    endif
-endfunction
-
-" Helper function that enables or disables ALE for a certain buffer depending
-" on the current setting.
-function! ToggleALEInBuffer()
-    if get(b:, 'ale_enabled', 0) == 1
-        ALEDisableBuffer
-        let b:ale_enabled = 0
-        echo "ALE disabled in current buffer."
-    else
-        ALEEnableBuffer
-        let b:ale_enabled = 1
-        echo "ALE enabled in current buffer."
-    endif
-endfunction
-
 " Windows mount prefixes can be overridden before this vimrc is sourced.
 if !exists('g:wsl_windows_mount_prefixes')
     let g:wsl_windows_mount_prefixes = ['/mnt/']
@@ -267,7 +239,6 @@ if s:os_linux
     Plugin 'DanBradbury/copilot-chat.vim'   " unofficial Copilot chat plugin
 
     " Syntax and language support plugins
-    Plugin 'dense-analysis/ale'             " plugin for syntax analysis when editing code
     Plugin 'rust-lang/rust.vim'             " plugin for developing Rust
     Plugin 'NateLehman/kustocli-vim'        " working with Kusto query language
     Plugin 'kaarmu/typst.vim'               " writing Typst (https://typst.app) documents
@@ -452,59 +423,6 @@ if s:os_linux
     " window.
     let g:copilot_chat_window_position = 'right'
 
-    " -------------------------- ALE Configuration --------------------------- "
-    " Thanks to Peter Malmgren's blog post:
-    " https://petermalmgren.com/rc-batch-day-9/
-
-    " Make the sign column always present, so it doesn't go away when all
-    " linter issues are fixed. This will be visually nice, as the disappearing
-    " of the column will no longer occur, thus not jumping all the characters
-    " left and right whenever linting issues arise and are fixed.
-    let g:ale_sign_column_always = 1
-
-    " Enable color changing of the sign column
-    let g:ale_change_sign_column_color = 1
-
-    " Set up ALE linters
-    let g:ale_linters = {
-        \ 'rust': ['analyzer'],
-    \ }
-
-    " Set up ALE fixers
-    let g:ale_fixers = {
-        \ 'rust': ['rustfmt', 'trim_whitespace', 'remove_trailing_lines'],
-    \ }
-
-    " Enable ALE completion, but set a delay of 1 second, so it's not opened
-    " all the time; only once I've paused from typing.
-    let g:ale_completion_enabled = 1
-    let g:ale_completion_delay = 1000
-
-    " Have ALE automatically import completion results from external modules.
-    let g:ale_completion_autoimport = 1
-
-    " Prevent ALE from linting when I'm doing things in the buffer,
-    " such as leaving insert mode, or modifying a buffer. This creates lots of
-    " awful lag while I'm editing.
-    let g:ale_lint_on_insert_leave = 0
-    let g:ale_lint_on_text_changed = 0
-
-    " Only show virtual text warning messages for the current line.
-    let g:ale_virtualtext_cursor = 1
-
-    " Map Ctrl-LeftClick to invoke 'ALEGoToDefinition'
-    nnoremap <C-LeftMouse> :ALEGoToDefinition<CR>
-
-    " Set my custom 'ALE is enabled' toggles based on what state ALE is
-    " currently in.
-    if get(g:, "ale_enabled", 1) == 1
-        let g:__ale_enabled = 1
-        let b:__ale_enabled = 1
-    else
-        let g:__ale_enabled = 0
-        let b:__ale_enabled = 0
-    endif
-
     " ----------------------------- Markdown.vim ----------------------------- "
     " Prevent the markdown plugin from overriding my Vim tabs/spaces indent
     " settings.
@@ -633,18 +551,6 @@ nnoremap <leader>" :split<cr>
 " Make `leader + %` split the current buffer in two, vertically. This is the
 " same keybinding for tmux.
 nnoremap <leader>% :vsplit<cr>
-
-" Make `leader + g` map to my `Goto` alias, for invoking ALE and having it
-" jump my current window to the code definition.
-nnoremap <leader>g :Goto<cr>
-
-" Make `leader + a` map to a function that toggles ALE on and off in the
-" current buffer.
-nnoremap <leader>a :call ToggleALEInBuffer()<cr>
-
-" Make `leader + a` map to a function that toggles ALE on and off across all
-" buffers.
-nnoremap <leader>A :call ToggleALEGlobally()<cr>
 
 " Make `leader + p` toggle between `set paste` and `set nopaste`. I paste text
 " in from external places frequently, so this is a nice shortcut to have.
